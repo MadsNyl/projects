@@ -1,0 +1,28 @@
+# Projects (home repo)
+
+This is the **home repo**. Every project lives in its own folder as an
+**independent git repo**; this repo tracks only the shared docs here and ignores
+the project folders. Always start sessions from this root, read this file,
+then `cd` into the project the conversation is about and follow its own `AGENTS.md`.
+
+## Projects
+
+| Folder        | What it is                                                                                          | Live                        |
+| ------------- | --------------------------------------------------------------------------------------------------- | --------------------------- |
+| `infra/`      | Alchemy v2 IaC for everything under **madsnylund.no**: Cloudflare (DNS, Workers, R2), Railway, Domeneshop (registrar). Holds all deploy credentials locally. | n/a                     |
+| `swiss-alps/` | three.js + Vite cartoon map of Swiss ski & hiking spots from Zürich HB, with SBB times and GA prices. | https://alps.madsnylund.no |
+
+Match the user's wording to a row: "the map", "ski/hiking", "Switzerland", "Alps"
+→ `swiss-alps/`; "deploy", "DNS", "domain", "Cloudflare", "Railway", "credentials" → `infra/`.
+
+## Conventions
+
+- **New project:** `mkdir <name> && cd <name> && git init`, add its own `AGENTS.md`
+  (+ `CLAUDE.md` symlink), add a row to the table above, and if it should be
+  online add `infra/src/projects/<name>.ts` (see `infra/AGENTS.md`).
+- **Hosting:** subdomain `<name>.madsnylund.no`. Static/Vite sites → Cloudflare
+  Workers (`Cloudflare.Website.Vite`); long-running services/databases → Railway;
+  files/assets → R2 (`files.madsnylund.no`).
+- **Credentials** never leave `infra/` (`infra/.credentials/`, `infra/.env`, both
+  gitignored). Deploy from `infra/` with `bun run plan` / `bun run deploy`.
+- Tooling: Bun, TypeScript.

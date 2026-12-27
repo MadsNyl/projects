@@ -1,0 +1,3 @@
+# Each project folder is its own git repo — the home repo only tracks root docs.
+/*/
+.DS_Store
