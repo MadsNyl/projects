@@ -13,7 +13,7 @@ export const help = `proj wt — git worktrees, one per parallel thread of work
 
   proj wt new <project> <branch> [--base <ref>] [--no-install]
       Create .worktrees/<project>/<branch> on a new (or existing) branch,
-      symlink local state (${SHARED.join(", ")}) and run bun install.
+      symlink local state (${SHARED.join(", ")}) and install deps (bun, or pnpm if pnpm-lock.yaml).
   proj wt ls [project]               List worktrees with status
   proj wt path [project] <branch>    Print a worktree's path (cd "$(proj wt path vault foo)")
   proj wt rm [project] [branch] [--force] [--keep-branch]
@@ -89,7 +89,10 @@ async function create(project: string, branch: string, base: string | undefined,
       console.log(c.dim(`linked ${name}`));
     }
   }
-  if (install && existsSync(join(dir, "package.json"))) runLive(["bun", "install"], dir);
+  if (install && existsSync(join(dir, "package.json"))) {
+    // Bun by default; pnpm projects (e.g. snaddr) keep their own lockfile.
+    runLive(existsSync(join(dir, "pnpm-lock.yaml")) ? ["pnpm", "install", "--frozen-lockfile"] : ["bun", "install"], dir);
+  }
 
   console.log(`\n${c.green("✓")} ${project}:${c.bold(branch)} → ${dir}\n  cd ${dir}`);
 }

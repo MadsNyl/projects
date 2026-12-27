@@ -9,28 +9,30 @@ then `cd` into the project the conversation is about and follow its own `AGENTS.
 
 | Folder        | What it is                                                                                          | Live                        |
 | ------------- | --------------------------------------------------------------------------------------------------- | --------------------------- |
-| `infra/`      | Alchemy v2 IaC for everything under **madsnylund.no**: Cloudflare (DNS, Workers, R2), Railway, Domeneshop (registrar). Reads its credentials from `secrets/`. | n/a                     |
+| `infra/`      | Alchemy v2 IaC for every project, split by domain then project (`domains/<domain>/<project>.ts`, one stack each): madsnylund.no and snaddr.no. Cloudflare, Railway, Domeneshop. Reads its credentials from `secrets/`. | n/a                     |
 | `secrets/`    | Secrets store (Worker + D1) and `sec` CLI. All credentials live here, not on disk.                 | https://secrets.madsnylund.no |
 | `vault/`      | Effect UI + effectcn web app and iPhone app (Effect Native, Expo) to manage the secrets store. | https://vault.madsnylund.no |
 | `swiss-alps/` | three.js + Vite cartoon map of Swiss ski & hiking spots from Zürich HB, with SBB times and GA prices. | https://alps.madsnylund.no |
+| `snaddr/`     | Snaddr: Effect rebuild of the snaddr.no recipe app (repo `MadsNyl/snaddr-modern`, private): Effect HttpApi API, FoldKit web app, Expo app; pnpm + Turborepo. Infra in `infra/domains/snaddr.no/`. | https://new.snaddr.no |
 | `hammerspoon/` | Hammerspoon Lua scripts (Caps Lock hyper key, lid-closed stay-awake toggle); `install.sh` sets up any Mac; landing page in `site/`. | https://hammerspoon.madsnylund.no |
 
 Match the user's wording to a row: "the map", "ski/hiking", "Switzerland", "Alps"
-→ `swiss-alps/`; "deploy", "DNS", "domain", "Cloudflare", "Railway" → `infra/`; "secrets", "credentials", "sec" → `secrets/`; "vault", "secrets UI/app" → `vault/`; "Hammerspoon", "hotkey", "Lua script" → `hammerspoon/`.
+→ `swiss-alps/`; "Snaddr", "recipe(s)", "oppskrifter" → `snaddr/`; "deploy", "DNS", "domain", "Cloudflare", "Railway" → `infra/`; "secrets", "credentials", "sec" → `secrets/`; "vault", "secrets UI/app" → `vault/`; "Hammerspoon", "hotkey", "Lua script" → `hammerspoon/`.
 
 ## Conventions
 
 - **New project:** `mkdir <name> && cd <name> && git init`, add its own `AGENTS.md`
   (+ `CLAUDE.md` symlink), add a row to the table above, and if it should be
-  online add `infra/src/projects/<name>.ts` (see `infra/AGENTS.md`).
-- **Hosting:** subdomain `<name>.madsnylund.no`. Static/Vite sites → Cloudflare
+  online add `infra/domains/<domain>/<name>.ts` (see `infra/AGENTS.md`).
+- **Hosting:** subdomain `<name>.madsnylund.no` (projects with their own domain get a `infra/domains/<domain>/`). Static/Vite sites → Cloudflare
   Workers (`Cloudflare.Website.Vite`); long-running services/databases → Railway;
   files/assets → R2 (`files.madsnylund.no`).
 - **Credentials** live in the secrets store: `sec get <project>/<NAME>`, or
   `sec run -p <project> -- <cmd>`. Never write them to files or chat. Deploy from
-  `infra/` with `bun run plan` / `bun run deploy`.
+  `infra/` with `bun run plan [domain[/project]]` / `bun run deploy [domain[/project]]`.
 - **GitHub:** each project is its own repo under `MadsNyl/<folder>` on `main`.
-  Projects are **public**; `infra` is **private**. This root repo is `MadsNyl/projects`.
+  Projects are **public**; `infra` is **private**. Exception: `snaddr/` is the
+  private repo `MadsNyl/snaddr-modern` (`MadsNyl/snaddr` is the old live app). This root repo is `MadsNyl/projects`.
 - Tooling: Bun, TypeScript.
 
 ## `proj` CLI (home repo tooling)
