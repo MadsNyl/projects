@@ -13,7 +13,7 @@ then `cd` into the project the conversation is about and follow its own `AGENTS.
 | `secrets/`    | Secrets store (Worker + D1) and `sec` CLI. All credentials live here, not on disk.                 | https://secrets.madsnylund.no |
 | `vault/`      | Effect UI + effectcn web app and iPhone app (Effect Native, Expo) to manage the secrets store. | https://vault.madsnylund.no |
 | `swiss-alps/` | three.js + Vite cartoon map of Swiss ski & hiking spots from Zürich HB, with SBB times and GA prices. | https://alps.madsnylund.no |
-| `snaddr/`     | Snaddr: Effect rebuild of the snaddr.no recipe app (repo `MadsNyl/snaddr-modern`, private): Effect HttpApi API, FoldKit web app, Expo app; pnpm + Turborepo. Infra in `infra/domains/snaddr.no/`. | https://new.snaddr.no |
+| `snaddr/`     | Snaddr: Effect rebuild of the snaddr.no recipe app (repo `MadsNyl/snaddr-modern`, private): Effect HttpApi API built from capabilities, Effect UI + effectcn web app, Expo app; pnpm + Turborepo. Infra in `infra/domains/snaddr.no/`. | https://snaddr.no |
 | `hammerspoon/` | Hammerspoon Lua scripts (Caps Lock hyper key, lid-closed stay-awake toggle); `install.sh` sets up any Mac; landing page in `site/`. | https://hammerspoon.madsnylund.no |
 
 Match the user's wording to a row: "the map", "ski/hiking", "Switzerland", "Alps"
