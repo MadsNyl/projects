@@ -25,4 +25,6 @@ Match the user's wording to a row: "the map", "ski/hiking", "Switzerland", "Alps
   files/assets → R2 (`files.madsnylund.no`).
 - **Credentials** never leave `infra/` (`infra/.credentials/`, `infra/.env`, both
   gitignored). Deploy from `infra/` with `bun run plan` / `bun run deploy`.
+- **GitHub:** each project is its own repo under `MadsNyl/<folder>` on `main`.
+  Projects are **public**; `infra` is **private**. This root repo is `MadsNyl/projects`.
 - Tooling: Bun, TypeScript.
