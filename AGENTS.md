@@ -9,11 +9,12 @@ then `cd` into the project the conversation is about and follow its own `AGENTS.
 
 | Folder        | What it is                                                                                          | Live                        |
 | ------------- | --------------------------------------------------------------------------------------------------- | --------------------------- |
-| `infra/`      | Alchemy v2 IaC for everything under **madsnylund.no**: Cloudflare (DNS, Workers, R2), Railway, Domeneshop (registrar). Holds all deploy credentials locally. | n/a                     |
+| `infra/`      | Alchemy v2 IaC for everything under **madsnylund.no**: Cloudflare (DNS, Workers, R2), Railway, Domeneshop (registrar). Reads its credentials from `secrets/`. | n/a                     |
+| `secrets/`    | Secrets store (Worker + D1) and `sec` CLI. All credentials live here, not on disk.                 | https://secrets.madsnylund.no |
 | `swiss-alps/` | three.js + Vite cartoon map of Swiss ski & hiking spots from Zürich HB, with SBB times and GA prices. | https://alps.madsnylund.no |
 
 Match the user's wording to a row: "the map", "ski/hiking", "Switzerland", "Alps"
-→ `swiss-alps/`; "deploy", "DNS", "domain", "Cloudflare", "Railway", "credentials" → `infra/`.
+→ `swiss-alps/`; "deploy", "DNS", "domain", "Cloudflare", "Railway" → `infra/`; "secrets", "credentials", "sec" → `secrets/`.
 
 ## Conventions
 
@@ -23,8 +24,9 @@ Match the user's wording to a row: "the map", "ski/hiking", "Switzerland", "Alps
 - **Hosting:** subdomain `<name>.madsnylund.no`. Static/Vite sites → Cloudflare
   Workers (`Cloudflare.Website.Vite`); long-running services/databases → Railway;
   files/assets → R2 (`files.madsnylund.no`).
-- **Credentials** never leave `infra/` (`infra/.credentials/`, `infra/.env`, both
-  gitignored). Deploy from `infra/` with `bun run plan` / `bun run deploy`.
+- **Credentials** live in the secrets store: `sec get <project>/<NAME>`, or
+  `sec run -p <project> -- <cmd>`. Never write them to files or chat. Deploy from
+  `infra/` with `bun run plan` / `bun run deploy`.
 - **GitHub:** each project is its own repo under `MadsNyl/<folder>` on `main`.
   Projects are **public**; `infra` is **private**. This root repo is `MadsNyl/projects`.
 - Tooling: Bun, TypeScript.
