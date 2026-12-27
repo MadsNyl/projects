@@ -11,10 +11,11 @@ then `cd` into the project the conversation is about and follow its own `AGENTS.
 | ------------- | --------------------------------------------------------------------------------------------------- | --------------------------- |
 | `infra/`      | Alchemy v2 IaC for everything under **madsnylund.no**: Cloudflare (DNS, Workers, R2), Railway, Domeneshop (registrar). Reads its credentials from `secrets/`. | n/a                     |
 | `secrets/`    | Secrets store (Worker + D1) and `sec` CLI. All credentials live here, not on disk.                 | https://secrets.madsnylund.no |
+| `vault/`      | Effect UI + effectcn web app to manage the secrets store (later also iPhone via Effect Native). | https://vault.madsnylund.no |
 | `swiss-alps/` | three.js + Vite cartoon map of Swiss ski & hiking spots from Zürich HB, with SBB times and GA prices. | https://alps.madsnylund.no |
 
 Match the user's wording to a row: "the map", "ski/hiking", "Switzerland", "Alps"
-→ `swiss-alps/`; "deploy", "DNS", "domain", "Cloudflare", "Railway" → `infra/`; "secrets", "credentials", "sec" → `secrets/`.
+→ `swiss-alps/`; "deploy", "DNS", "domain", "Cloudflare", "Railway" → `infra/`; "secrets", "credentials", "sec" → `secrets/`; "vault", "secrets UI/app" → `vault/`.
 
 ## Conventions
 
