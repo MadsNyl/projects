@@ -15,9 +15,10 @@ then `cd` into the project the conversation is about and follow its own `AGENTS.
 | `swiss-alps/` | three.js + Vite cartoon map of Swiss ski & hiking spots from Zürich HB, with SBB times and GA prices. | https://alps.madsnylund.no |
 | `snaddr/`     | Snaddr: Effect rebuild of the snaddr.no recipe app (repo `MadsNyl/snaddr-modern`, private): Effect HttpApi API built from capabilities, Effect UI + effectcn web app, Expo app; pnpm + Turborepo. Infra in `infra/domains/snaddr.no/`. | https://snaddr.no |
 | `devtools/`   | The dev tools I use: landing page (`site/`), my Hammerspoon scripts (`hammerspoon/`) and `install.sh` for any Mac. | https://devtools.madsnylund.no |
+| `taste/`      | Open source, self-hosted storage for design references (articles, text, images): `taste` CLI saves pages or components as plain files and prints a file map for agents. Later: shared folders, MCP, Mac and iPhone apps. | not deployed yet |
 
 Match the user's wording to a row: "the map", "ski/hiking", "Switzerland", "Alps"
-→ `swiss-alps/`; "Snaddr", "recipe(s)", "oppskrifter" → `snaddr/`; "deploy", "DNS", "domain", "Cloudflare", "Railway" → `infra/`; "secrets", "credentials", "sec" → `secrets/`; "vault", "secrets UI/app" → `vault/`; "devtools", "tools I use", "Hammerspoon", "hotkey", "Lua script" → `devtools/`.
+→ `swiss-alps/`; "Snaddr", "recipe(s)", "oppskrifter" → `snaddr/`; "deploy", "DNS", "domain", "Cloudflare", "Railway" → `infra/`; "secrets", "credentials", "sec" → `secrets/`; "vault", "secrets UI/app" → `vault/`; "devtools", "tools I use", "Hammerspoon", "hotkey", "Lua script" → `devtools/`; "taste", "design references", "inspiration" → `taste/`.
 
 ## Conventions
 
