@@ -16,9 +16,10 @@ then `cd` into the project the conversation is about and follow its own `AGENTS.
 | `snaddr/`     | Snaddr: Effect rebuild of the snaddr.no recipe app (repo `MadsNyl/snaddr-modern`, private): Effect HttpApi API built from capabilities, Effect UI + effectcn web app, Expo app; pnpm + Turborepo. Infra in `infra/domains/snaddr.no/`. | https://snaddr.no |
 | `devtools/`   | The dev tools I use: landing page (`site/`), my Hammerspoon scripts (`hammerspoon/`) and `install.sh` for any Mac. | https://devtools.madsnylund.no |
 | `taste/`      | Open source, self-hosted storage for design references (articles, text, images): `taste` CLI saves pages or components as plain files and prints a file map for agents; server with login, shared folders, sync and MCP; Mac app. | https://taste.madsnylund.no |
+| `state-machines/` | One page explaining state machines (XState v6) for fullstack Effect apps; `content.md` built to static HTML, plus Markdown for agents. | https://state-machines.madsnylund.no |
 
 Match the user's wording to a row: "the map", "ski/hiking", "Switzerland", "Alps"
-→ `swiss-alps/`; "Snaddr", "recipe(s)", "oppskrifter" → `snaddr/`; "deploy", "DNS", "domain", "Cloudflare", "Railway" → `infra/`; "secrets", "credentials", "sec" → `secrets/`; "vault", "secrets UI/app" → `vault/`; "devtools", "tools I use", "Hammerspoon", "hotkey", "Lua script" → `devtools/`; "taste", "design references", "inspiration" → `taste/`.
+→ `swiss-alps/`; "Snaddr", "recipe(s)", "oppskrifter" → `snaddr/`; "deploy", "DNS", "domain", "Cloudflare", "Railway" → `infra/`; "secrets", "credentials", "sec" → `secrets/`; "vault", "secrets UI/app" → `vault/`; "devtools", "tools I use", "Hammerspoon", "hotkey", "Lua script" → `devtools/`; "taste", "design references", "inspiration" → `taste/`; "state machines", "XState explainer" → `state-machines/`.
 
 ## Conventions
 
